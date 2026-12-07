@@ -2,7 +2,7 @@ name: Rust
 
 on:
   push:
-    branches: ["master"]
+    branches: ["master", "android-nsd"]
   pull_request:
     branches: ["master"]
 
@@ -14,6 +14,7 @@ jobs:
     name: zeroconf-rs
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         features: [serde, ""]
@@ -54,6 +55,7 @@ jobs:
     name: zeroconf-rs (FreeBSD)
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         features: [serde, ""]
 
