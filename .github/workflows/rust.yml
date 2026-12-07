@@ -4,7 +4,7 @@ on:
   push:
     branches: ["master", "android-nsd"]
   pull_request:
-    branches: ["master", "android-nsd"]
+    branches: ["master"]
 
 env:
   CARGO_TERM_COLOR: always
@@ -14,6 +14,7 @@ jobs:
     name: zeroconf-rs
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         features: [serde, ""]
@@ -54,6 +55,7 @@ jobs:
     name: zeroconf-rs (FreeBSD)
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         features: [serde, ""]
 
