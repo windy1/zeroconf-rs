@@ -1,0 +1,27 @@
+name: Android NSD
+on:
+  push:
+    branches: [master, android-nsd]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+          components: rustfmt, clippy
+      - run: cargo fmt --all --check
+      - run: cargo check -p zeroconf --tests --target aarch64-linux-android
+      - run: cargo clippy -p zeroconf --lib --target aarch64-linux-android -- -D warnings
+      - run: cargo check -p zeroconf --features serde --target aarch64-linux-android
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - run: sdkmanager "platforms;android-35"
+      - name: Compile NSD Java bridge
+        run: javac -source 8 -target 8 -classpath "$ANDROID_HOME/platforms/android-35/android.jar" -d /tmp/zeroconf-java zeroconf/android/src/org/zeroconf/android/NsdBridge.java

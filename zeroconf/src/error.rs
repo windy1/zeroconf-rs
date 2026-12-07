@@ -4,6 +4,7 @@ use std::fmt;
 
 /// For when something goes wrong when interfacing with mDNS implementations
 #[derive(new, Debug, Clone, PartialEq, Eq)]
+#[allow(clippy::redundant_field_names)] // derive-new 0.5 generates the constructor.
 pub struct Error {
     description: String,
 }

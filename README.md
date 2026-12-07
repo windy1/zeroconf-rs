@@ -48,6 +48,10 @@ Check for libraries
 ls /usr/local/lib/libdns_sd.so*
 ```
 
+## Android
+
+Android uses the platform `NsdManager` (API 21+) without Avahi or Bonjour. The host app must package the Java bridge and initialize it after loading its Rust library. See [Android integration](zeroconf/android/README.md) for JNI, Gradle, permissions, cleanup and backend limitations.
+
 ## Examples
 
 ### Register a service

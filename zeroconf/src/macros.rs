@@ -1,11 +1,13 @@
 #![allow(useless_ptr_null_checks)]
 
+#[cfg(not(target_os = "android"))]
 macro_rules! assert_not_null {
     ($ptr:expr) => {
         assert!(!$ptr.is_null(), "expected non-null value");
     };
 }
 
+#[cfg(not(target_os = "android"))]
 macro_rules! c_string {
     (alloc($len:expr)) => {
         unsafe { ::std::ffi::CString::from_vec_unchecked(vec![0; $len]) }
@@ -15,7 +17,7 @@ macro_rules! c_string {
     };
 }
 
-#[cfg(test)]
+#[cfg(all(test, not(target_os = "android")))]
 mod tests {
     use libc::c_char;
     use std::ffi::CString;

@@ -1,0 +1,2 @@
+-keep class org.zeroconf.android.NsdBridge { *; }
+-keep class org.zeroconf.android.NsdBridge$* { *; }

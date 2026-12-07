@@ -198,7 +198,7 @@ extern crate avahi_sys;
 extern crate bonjour_sys;
 #[macro_use]
 extern crate derive_getters;
-#[macro_use]
+#[cfg_attr(any(not(target_os = "android"), test), macro_use)]
 extern crate log;
 #[macro_use]
 extern crate derive_new;
@@ -210,6 +210,7 @@ extern crate maplit;
 
 #[macro_use]
 mod macros;
+#[cfg(not(target_os = "android"))]
 mod ffi;
 mod interface;
 mod service_type;
@@ -222,6 +223,14 @@ pub mod event_loop;
 pub mod prelude;
 pub mod service;
 pub mod txt_record;
+
+#[cfg(target_os = "android")]
+pub mod android;
+#[cfg(target_os = "android")]
+pub use android::{
+    AndroidBrowser as MdnsBrowser, AndroidEventLoop as EventLoop, AndroidService as MdnsService,
+    AndroidTxtRecord as TxtRecord,
+};
 
 #[cfg(target_os = "linux")]
 pub mod avahi;
